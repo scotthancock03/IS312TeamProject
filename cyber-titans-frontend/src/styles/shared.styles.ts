@@ -1,5 +1,5 @@
 // src/styles/shared.styles.ts
-import { alpha, styled } from '@mui/material/styles';
+import { alpha, styled, type SxProps, type Theme } from '@mui/material/styles';
 import { Box } from '@mui/material';
 
 export const SHORT_LANDSCAPE = '@media (max-height: 450px) and (orientation: landscape)';
@@ -215,4 +215,18 @@ export const CardTextBody = styled(Box)({
     flex: '0 0 auto',
     overflowY: 'visible',
   },
+});
+
+export const releaseCountdownSx = (compact = false): SxProps<Theme> => ({
+  px: 1.25,
+  py: compact ? 0.75 : 0.5,
+  borderRadius: 1,
+  border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.35)}`,
+  backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.08),
+  color: 'primary.main',
+  fontFamily: 'monospace',
+  fontSize: compact ? '0.75rem' : '0.78rem',
+  letterSpacing: '0.04em',
+  textAlign: compact ? 'center' : 'left',
+  whiteSpace: 'nowrap',
 });
