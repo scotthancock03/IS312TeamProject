@@ -9,7 +9,6 @@ interface CountdownState {
   hours: number;
   minutes: number;
   seconds: number;
-  released: boolean;
 }
 
 function getUtcCountdown(): CountdownState {
@@ -20,7 +19,6 @@ function getUtcCountdown(): CountdownState {
     hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
     minutes: Math.floor((diff / (1000 * 60)) % 60),
     seconds: Math.floor((diff / 1000) % 60),
-    released: diff === 0,
   };
 }
 
@@ -44,12 +42,7 @@ export default function ReleaseCountdown({ compact = false }: ReleaseCountdownPr
     return () => window.clearInterval(timer);
   }, []);
 
-  const dayText = `${countdown.days} ${countdown.days === 1 ? 'day' : 'days'}`;
-  const hourText = `${pad2(countdown.hours)} ${countdown.hours === 1 ? 'hour' : 'hours'}`;
-
-  const label = countdown.released
-    ? 'OUT NOW (UTC)'
-    : `${dayText}, ${hourText}, ${pad2(countdown.minutes)}m ${pad2(countdown.seconds)}s UTC`;
+  const label = `days ${countdown.days} ${pad2(countdown.hours)}:${pad2(countdown.minutes)}:${pad2(countdown.seconds)}`;
 
   return (
     <Box

@@ -55,6 +55,7 @@ export default function Navbar({ brandTitle = 'CYBER TITANS' }: NavbarProps) {
           </Typography>
 
           <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: { md: 2, lg: 4 }, alignItems: 'center' }}>
+            <ReleaseCountdown />
             {NAV_LINKS.map((item) => (
               <Button
                 key={item.path}
@@ -74,7 +75,6 @@ export default function Navbar({ brandTitle = 'CYBER TITANS' }: NavbarProps) {
             >
               Pre-Order
             </Button>
-            <ReleaseCountdown />
           </Box>
 
           <IconButton
