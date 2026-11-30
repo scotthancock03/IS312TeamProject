@@ -218,15 +218,19 @@ export const CardTextBody = styled(Box)({
 });
 
 export const releaseCountdownSx = (compact = false): SxProps<Theme> => ({
-  px: 1.25,
-  py: compact ? 0.75 : 0.5,
+  display: 'inline-flex',
+  alignItems: 'baseline',
+  justifyContent: compact ? 'center' : 'flex-start',
+  px: compact ? 1 : 1.35,
+  py: compact ? 0.75 : 0.65,
   borderRadius: 1,
-  border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.35)}`,
-  backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.08),
+  border: (theme) => `1px solid ${alpha(theme.palette.primary.main, 0.55)}`,
+  backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.1),
+  boxShadow: (theme) => `0 0 14px ${alpha(theme.palette.primary.main, 0.12)}, inset 0 0 12px ${alpha(theme.palette.primary.main, 0.06)}`,
   color: 'primary.main',
   fontFamily: 'monospace',
-  fontSize: compact ? '0.75rem' : '0.78rem',
-  letterSpacing: '0.04em',
+  fontSize: compact ? '0.82rem' : '1.05rem',
+  letterSpacing: '0.02em',
   textAlign: compact ? 'center' : 'left',
   whiteSpace: 'nowrap',
 });
