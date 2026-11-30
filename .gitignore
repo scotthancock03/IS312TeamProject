@@ -1,4 +1,3 @@
-
 node_modules/
 .env
 dist/
@@ -8,3 +7,6 @@ node_modules/
 .env
 dist/
 *.tar
+
+# macOS Finder metadata
+.DS_Store
