@@ -3,7 +3,8 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { IconButton, Box, Typography } from '@mui/material';
 import { ArrowBackIosNew, ArrowForwardIos, PlayArrow } from '@mui/icons-material';
-import { carouselSlides, previewCards } from './homeData';
+// KE: Import carousel data only; champion preview data is no longer used here.
+import { carouselSlides } from './homeData';
 import ImageLightbox from '../../components/ImageLightbox';
 import type { LightboxImageItem } from '../../components/ImageLightbox';
 import TrailerModal from '../../components/TrailerModal';
@@ -17,13 +18,11 @@ import {
   CarouselSubtitle,
   DotContainer,
   PaginationDot,
+  // KE: These exports render the three simplified home navigation cards.
   PreviewGrid,
   PreviewCard,
-  CardImageThumbnail,
-  PreviewCardContent,
-  PreviewRole,
-  PreviewName,
-  PreviewDescription,
+  PreviewTitle,
+  PreviewSubtitle,
 } from './Home.styles';
 
 interface CarouselSlideItem {
@@ -49,14 +48,6 @@ const mobileArrowSx = {
   border: '1px solid rgba(0,229,255,0.5)',
   '&:hover': { bgcolor: 'primary.main', color: '#000' },
 };
-
-function getClassIdFromRole(role: string): string {
-  const normalized = role.toUpperCase();
-  if (normalized.includes('TANK')) return 'tank-class';
-  if (normalized.includes('FIGHTER')) return 'fighter-class';
-  if (normalized.includes('MAGE') || normalized.includes('SUPPORT')) return 'mage-support';
-  return 'tank-class';
-}
 
 export default function Home() {
   const navigate = useNavigate();
@@ -178,7 +169,7 @@ export default function Home() {
       <DotContainer>
         {slides.map((slide, index) => (
           <PaginationDot
-            key={index}
+            key={slide.title}
             active={activeStep === index}
             title={slide.isTrailer ? 'Trailer' : `Slide ${index + 1}`}
             onClick={() => setActiveStep(index)}
@@ -186,28 +177,37 @@ export default function Home() {
         ))}
       </DotContainer>
 
-      {/* 3 Split-Preview Cards — clicking anywhere on a card routes to its class & character */}
+      {/* KE: Replaced the three champion class previews with home navigation cards. */}
       <PreviewGrid>
-        {previewCards.map((card, idx) => (
-          <PreviewCard
-            key={idx}
-            onClick={() =>
-              navigate('/characters', {
-                state: {
-                  classId: getClassIdFromRole(card.role),
-                  characterName: card.name,
-                },
-              })
-            }
-          >
-            <CardImageThumbnail src={card.img} alt={card.name} />
-            <PreviewCardContent>
-              <PreviewRole variant="caption">{card.role}</PreviewRole>
-              <PreviewName variant="subtitle1">{card.name}</PreviewName>
-              <PreviewDescription variant="body2">{card.desc}</PreviewDescription>
-            </PreviewCardContent>
-          </PreviewCard>
-        ))}
+        {/* KE: Champions card navigates to the champion page. */}
+        <PreviewCard
+          role="link"
+          tabIndex={0}
+          onClick={() => void navigate('/characters')}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') void navigate('/characters');
+          }}
+        >
+          <PreviewTitle variant="h6">Explore Champion Classes</PreviewTitle>
+        </PreviewCard>
+
+        {/* KE: Lore card navigates to the lore page. */}
+        <PreviewCard
+          role="link"
+          tabIndex={0}
+          onClick={() => void navigate('/lore')}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') void navigate('/lore');
+          }}
+        >
+          <PreviewTitle variant="h6">Explore Game Lore</PreviewTitle>
+        </PreviewCard>
+
+        {/* KE: Patch Notes card is informational until release. */}
+        <PreviewCard $static aria-label="Patch notes upon release">
+          <PreviewTitle variant="h6">Patch Notes</PreviewTitle>
+          <PreviewSubtitle variant="caption">Available Upon Release</PreviewSubtitle>
+        </PreviewCard>
       </PreviewGrid>
 
       <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />

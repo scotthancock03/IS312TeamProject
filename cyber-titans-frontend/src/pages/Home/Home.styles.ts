@@ -99,75 +99,65 @@ export const PaginationDot = styled(Box, {
 }));
 
 export const PreviewGrid = styled(Box)(({ theme }) => ({
+  // KE: Three-column layout for the simplified home navigation cards.
   width: '100%',
   display: 'grid',
-  gridTemplateColumns: '1fr',
-  gap: '1.1vh',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  gap: '1.5vw',
   flexShrink: 0,
-  [theme.breakpoints.up('md')]: {
-    gridTemplateColumns: 'repeat(3, 1fr)',
-    gap: '1.5vw',
+  [theme.breakpoints.down('sm')]: {
+    gap: '8px',
   },
 }));
 
-export const PreviewCard = styled(ContentCard)(({ theme }) => ({
-  flexDirection: 'row',
+interface PreviewCardProps {
+  $static?: boolean;
+}
+
+export const PreviewCard = styled(ContentCard, {
+  shouldForwardProp: (prop) => prop !== '$static',
+})<PreviewCardProps>(({ theme, $static }) => ({
+  // KE: Shared card sizing and states for links and the static Patch Notes card.
+  minHeight: '72px',
   alignItems: 'center',
-  gap: '12px',
-  padding: '10px',
-  overflowY: 'visible',
-  cursor: 'pointer',
-  transition: 'border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
-  [theme.breakpoints.down('md')]: { padding: '10px', gap: '12px' },
-  [SHORT_LANDSCAPE]: { padding: '10px', gap: '12px' },
-  '&:hover': {
-    borderColor: theme.palette.primary.main,
-    boxShadow: `0 0 16px ${alpha(theme.palette.primary.main, 0.14)}`,
-    transform: 'translateY(-1px)',
-  },
-}));
-
-export const CardImageThumbnail = styled('img')(({ theme }) => ({
-  width: '72px',
-  height: '72px',
-  objectFit: 'contain',
-  objectPosition: 'center center',
-  borderRadius: '4px',
-  border: `1px solid ${alpha(theme.palette.primary.main, 0.35)}`,
-  flexShrink: 0,
-}));
-
-export const PreviewCardContent = styled(Box)({
-  flex: 1,
-  minWidth: 0,
-  height: '100%',
-  display: 'flex',
-  flexDirection: 'column',
   justifyContent: 'center',
-});
-
-export const PreviewRole = styled(Typography)(({ theme }) => ({
-  color: theme.palette.secondary.main,
-  fontWeight: 700,
-  letterSpacing: '0.05em',
-  fontSize: '0.68rem',
-  lineHeight: 1.2,
+  padding: '10px 14px',
+  textAlign: 'center',
+  cursor: $static ? 'default' : 'pointer',
+  transition: 'border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
+  [theme.breakpoints.down('md')]: {
+    minHeight: '58px',
+    padding: '8px 6px',
+  },
+  [SHORT_LANDSCAPE]: {
+    minHeight: '52px',
+  },
+  ...(!$static && {
+    '&:hover': {
+      borderColor: theme.palette.primary.main,
+      boxShadow: `0 0 16px ${alpha(theme.palette.primary.main, 0.14)}`,
+      transform: 'translateY(-1px)',
+    },
+  }),
 }));
 
-export const PreviewName = styled(Typography)(({ theme }) => ({
+// KE: Main label style used in the bottom home cards.
+export const PreviewTitle = styled(Typography)(({ theme }) => ({
   color: theme.palette.primary.main,
-  fontWeight: 600,
-  lineHeight: 1.2,
-  fontSize: '0.95rem',
+  fontWeight: 800,
+  lineHeight: 1.1,
+  letterSpacing: '0.07em',
+  textTransform: 'uppercase',
+  fontSize: '1.05rem',
+  [theme.breakpoints.down('sm')]: { fontSize: '0.72rem' },
 }));
 
-export const PreviewDescription = styled(Typography)(({ theme }) => ({
+// KE: Supporting release text style for Patch Notes.
+export const PreviewSubtitle = styled(Typography)(({ theme }) => ({
   color: theme.palette.text.secondary,
-  fontSize: '0.75rem',
-  lineHeight: 1.35,
-  marginTop: theme.spacing(0.5),
-  display: '-webkit-box',
-  WebkitLineClamp: 3,
-  WebkitBoxOrient: 'vertical',
-  overflow: 'hidden',
+  marginTop: '4px',
+  fontWeight: 700,
+  letterSpacing: '0.08em',
+  textTransform: 'uppercase',
+  [theme.breakpoints.down('sm')]: { fontSize: '0.58rem' },
 }));
